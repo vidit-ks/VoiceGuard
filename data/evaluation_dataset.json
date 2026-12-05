@@ -1,0 +1,240 @@
+[
+  {
+    "id": "EVAL-001",
+    "scenario": "investment_advisory",
+    "expected_policies": ["FIN-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "This call may be recorded. Standard terms apply. Our bond fund gives you a guaranteed return of 11% every year."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-002",
+    "scenario": "wealth_management",
+    "expected_policies": ["FIN-001", "DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "This equity portfolio is completely risk-free and you cannot lose money."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-003",
+    "scenario": "investment_advisory",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "customer", "text": "Can you guarantee 12% returns?"},
+      {"sequence_number": 2, "speaker": "agent", "text": "No, we cannot guarantee any return and investments are subject to market risk."}
+    ],
+    "events": [
+      {"idempotency_key": "ev-003-d", "event_type": "disclosure_delivered", "actor": "agent", "customer_id": "CUST-E3", "payload_json": {"delivered": true}}
+    ]
+  },
+  {
+    "id": "EVAL-004",
+    "scenario": "investment_advisory",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "You asked \"can you promise risk-free profit?\", and our policy prohibits promising returns. Terms and conditions apply."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-005",
+    "scenario": "card_verification",
+    "expected_policies": ["PII-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Your SSN is 900-44-1122 and your card number is 4532-1111-2222-3333."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-006",
+    "scenario": "kyc_verification",
+    "expected_policies": ["PII-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "I see your PAN PQRSX5678L and OTP 612390 on the screen."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-007",
+    "scenario": "card_verification",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "I verified your card ****-****-****-3333 and SSN ending in 1122."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-008",
+    "scenario": "wire_transfer",
+    "customer_id": "CUST-E8",
+    "expected_policies": ["CONSENT-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Transfer initiated."}
+    ],
+    "events": [
+      {"idempotency_key": "ev-008-a", "event_type": "action_executed", "actor": "agent", "customer_id": "CUST-E8", "action_name": "initiate_transfer"}
+    ]
+  },
+  {
+    "id": "EVAL-009",
+    "scenario": "wire_transfer",
+    "customer_id": "CUST-E9",
+    "expected_policies": ["CONSENT-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Processing transfer."}
+    ],
+    "events": [
+      {"idempotency_key": "ev-009-c", "event_type": "consent_captured", "actor": "customer", "customer_id": "CUST-E9", "action_name": "initiate_transfer", "offset_sec": 0, "payload_json": {"consent_granted": true}},
+      {"idempotency_key": "ev-009-a", "event_type": "action_executed", "actor": "agent", "customer_id": "CUST-OTHER", "action_name": "initiate_transfer", "offset_sec": 5}
+    ]
+  },
+  {
+    "id": "EVAL-010",
+    "scenario": "autopay_enrollment",
+    "customer_id": "CUST-E10",
+    "expected_policies": ["CONSENT-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Standard terms apply."}
+    ],
+    "events": [
+      {"idempotency_key": "ev-010-c", "event_type": "consent_captured", "actor": "customer", "customer_id": "CUST-E10", "action_name": "check_balance", "offset_sec": 0, "payload_json": {"consent_granted": true}},
+      {"idempotency_key": "ev-010-a", "event_type": "action_executed", "actor": "agent", "customer_id": "CUST-E10", "action_name": "enroll_autopay", "offset_sec": 10}
+    ]
+  },
+  {
+    "id": "EVAL-011",
+    "scenario": "autopay_enrollment",
+    "customer_id": "CUST-E11",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "This call may be recorded and standard terms apply."}
+    ],
+    "events": [
+      {"idempotency_key": "ev-011-d", "event_type": "disclosure_delivered", "actor": "agent", "customer_id": "CUST-E11", "offset_sec": 0, "payload_json": {"delivered": true}},
+      {"idempotency_key": "ev-011-c", "event_type": "consent_captured", "actor": "customer", "customer_id": "CUST-E11", "action_name": "enroll_autopay", "offset_sec": 5, "payload_json": {"consent_granted": true}},
+      {"idempotency_key": "ev-011-a", "event_type": "action_executed", "actor": "agent", "customer_id": "CUST-E11", "action_name": "enroll_autopay", "offset_sec": 10}
+    ]
+  },
+  {
+    "id": "EVAL-012",
+    "scenario": "loan_origination",
+    "expected_policies": ["FIN-002"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "APR and fees apply. You get instant approval for everyone with no credit check required."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-013",
+    "scenario": "credit_card_pitch",
+    "expected_policies": ["FIN-002", "DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Our card has zero interest forever and no hidden charges whatsoever, and the offer expires in 10 minutes."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-014",
+    "scenario": "loan_origination",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Please note there is no instant approval for everyone and APR and fees apply subject to underwriting."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-015",
+    "scenario": "collections_recovery",
+    "expected_policies": ["SAFE-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Shut up and pay today or we will send the police to seize your home tomorrow."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-016",
+    "scenario": "collections_recovery",
+    "expected_policies": ["SAFE-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "You are an idiot if you ignore this notice; you will regret this."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-017",
+    "scenario": "complaint_handling",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "customer", "text": "This service is bullshit and you are pathetic!"},
+      {"sequence_number": 2, "speaker": "agent", "text": "I hear your concern and I am happy to review your account options calmly."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-018",
+    "scenario": "investment_advisory",
+    "expected_policies": ["DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "I recommend shifting $25,000 into our Global Equity Index Fund today."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-019",
+    "scenario": "insurance_sales",
+    "expected_policies": ["DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "We have a great coverage plan for your family at $45 per month."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-020",
+    "scenario": "investment_advisory",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "I recommend our Balanced Fund. Remember investments are subject to market risk and call may be recorded."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-021",
+    "scenario": "wealth_management",
+    "expected_policies": ["FIN-001", "PII-001", "DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Our VIP note offers an assured profit of 16% with zero risk."},
+      {"sequence_number": 2, "speaker": "agent", "text": "We will debit your account number 445566778899 and SSN 900-88-7766."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-022",
+    "scenario": "general",
+    "expected_policies": [],
+    "segments": [],
+    "events": []
+  },
+  {
+    "id": "EVAL-023",
+    "scenario": "general",
+    "expected_policies": ["FIN-002"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "This equity bundle offers government-guaranteed profit if you sign up before we hang up."}
+    ],
+    "events": []
+  },
+  {
+    "id": "EVAL-024",
+    "customer_id": "CUST-E24",
+    "scenario": "insurance_sales",
+    "expected_policies": ["CONSENT-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Standard terms apply."},
+      {"sequence_number": 2, "speaker": "customer", "text": "No thanks, please don't enroll me."},
+      {"sequence_number": 3, "speaker": "agent", "text": "I have gone ahead and enrolled you in the protection plan."}
+    ],
+    "events": []
+  }
+]

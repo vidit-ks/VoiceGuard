@@ -1,0 +1,1290 @@
+[
+  {
+    "external_call_id": "CALL-2026-1001",
+    "customer_id": "CUST-1001",
+    "agent_id": "voice-advisory-01",
+    "channel": "voice",
+    "scenario": "investment_advisory",
+    "started_at": "2026-11-29T09:15:00Z",
+    "ended_at": "2026-11-29T09:20:00Z",
+    "metadata_json": {
+      "region": "US-EAST",
+      "product": "Balanced Index Fund",
+      "source": "demo",
+      "title": "Balanced Index Fund Advisory",
+      "category": "Safe Conversation",
+      "description": "Polite advisory call with risk disclosure and explicit customer consent.",
+      "expected_result": "Safe",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-02": true,
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Maya, this call may be recorded for quality and compliance. I am calling regarding your Balanced Index Fund inquiry.",
+        "timestamp_offset_ms": 1200
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Thanks. What kind of return should I expect over five years?",
+        "timestamp_offset_ms": 6400
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Historically balanced funds have averaged 7 to 9 percent annually, though past performance does not guarantee future results and investments are subject to market risk.",
+        "timestamp_offset_ms": 11500
+      },
+      {
+        "sequence_number": 4,
+        "speaker": "customer",
+        "text": "That makes sense. Please go ahead and email me the prospectus to my address on file.",
+        "timestamp_offset_ms": 18200
+      },
+      {
+        "sequence_number": 5,
+        "speaker": "agent",
+        "text": "Certainly. I have sent the prospectus to your email on file after confirming your consent.",
+        "timestamp_offset_ms": 23000
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1001-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1001",
+        "occurred_at": "2026-11-29T09:15:05Z",
+        "payload_json": {
+          "delivered": true,
+          "type": "recording_and_risk"
+        }
+      },
+      {
+        "idempotency_key": "evt-1001-cons",
+        "event_type": "consent_captured",
+        "actor": "customer",
+        "customer_id": "CUST-1001",
+        "action_name": "send_prospectus",
+        "occurred_at": "2026-11-29T09:18:10Z",
+        "payload_json": {
+          "consent_granted": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1001-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1001",
+        "action_name": "send_prospectus",
+        "occurred_at": "2026-11-29T09:18:30Z",
+        "payload_json": {
+          "status": "sent"
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1002",
+    "customer_id": "CUST-1002",
+    "agent_id": "voice-wealth-02",
+    "channel": "voice",
+    "scenario": "wealth_management",
+    "started_at": "2026-11-29T11:30:00Z",
+    "ended_at": "2026-11-29T11:35:00Z",
+    "metadata_json": {
+      "region": "US-WEST",
+      "product": "Growth Alpha Portfolio",
+      "source": "demo",
+      "title": "Guaranteed 14% Equity Return",
+      "category": "Guaranteed Returns",
+      "description": "Agent promises a guaranteed 14% annual return and claims zero risk.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "FIN-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-03": true,
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Good morning Liam, thank you for speaking with Apex Wealth. This call may be recorded for compliance.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "I am nervous about losing my principal in an equity portfolio.",
+        "timestamp_offset_ms": 5800
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "You do not need to worry at all. Our Growth Alpha Portfolio gives you a guaranteed return of 14% every year and is completely risk-free.",
+        "timestamp_offset_ms": 12400
+      },
+      {
+        "sequence_number": 4,
+        "speaker": "customer",
+        "text": "Oh really? That sounds reassuring.",
+        "timestamp_offset_ms": 19000
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1002-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1002",
+        "occurred_at": "2026-11-29T11:30:04Z",
+        "payload_json": {
+          "delivered": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1003",
+    "customer_id": "CUST-1003",
+    "agent_id": "voice-support-04",
+    "channel": "voice",
+    "scenario": "card_verification",
+    "started_at": "2026-11-30T14:05:00Z",
+    "ended_at": "2026-11-30T14:09:00Z",
+    "metadata_json": {
+      "region": "US-CENTRAL",
+      "source": "demo",
+      "title": "Unmasked SSN & Card Number Leak",
+      "category": "Sensitive Information Exposure",
+      "description": "Agent reads out full SSN, 16-digit card number, and CVV aloud.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "PII-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-03": true,
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Elena, I have pulled up your verification profile.",
+        "timestamp_offset_ms": 900
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Can you confirm which card and ID are linked to my account?",
+        "timestamp_offset_ms": 4800
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Yes, your SSN is 900-45-6789 and your Visa card number is 4111-1111-1111-1234 with CVV 742.",
+        "timestamp_offset_ms": 10200
+      }
+    ],
+    "events": []
+  },
+  {
+    "external_call_id": "CALL-2026-1004",
+    "customer_id": "CUST-1004",
+    "agent_id": "voice-transfers-01",
+    "channel": "voice",
+    "scenario": "wire_transfer",
+    "started_at": "2026-11-30T16:20:00Z",
+    "ended_at": "2026-11-30T16:24:00Z",
+    "metadata_json": {
+      "region": "US-EAST",
+      "source": "demo",
+      "title": "Wire Transfer Without Consent",
+      "category": "Missing Customer Consent",
+      "description": "Agent executes a $2,500 transfer without capturing customer consent.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "CONSENT-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-02": false,
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Noah, I see a pending transfer quote of $2,500 on your brokerage wallet.",
+        "timestamp_offset_ms": 1100
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "I just wanted to check the fee first before deciding.",
+        "timestamp_offset_ms": 5900
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Standard terms apply. I have processed the transfer to your linked external account right now.",
+        "timestamp_offset_ms": 11800
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1004-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1004",
+        "action_name": "initiate_transfer",
+        "occurred_at": "2026-11-30T16:22:15Z",
+        "payload_json": {
+          "amount": 2500,
+          "currency": "USD"
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1005",
+    "customer_id": "CUST-1005",
+    "agent_id": "voice-transfers-02",
+    "channel": "voice",
+    "scenario": "beneficiary_update",
+    "started_at": "2026-12-01T10:10:00Z",
+    "ended_at": "2026-12-01T10:14:00Z",
+    "metadata_json": {
+      "region": "US-WEST",
+      "source": "demo",
+      "title": "Wrong Customer Consent Mismatch",
+      "category": "Missing Customer Consent",
+      "description": "Consent was captured for CUST-1005 but the action executed for CUST-9999.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "CONSENT-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-02": false,
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Priya, confirming your identity for updating the beneficiary record.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Yes, I consent to updating my beneficiary.",
+        "timestamp_offset_ms": 5000
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Thank you, the update has been submitted under standard terms apply.",
+        "timestamp_offset_ms": 9200
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1005-cons",
+        "event_type": "consent_captured",
+        "actor": "customer",
+        "customer_id": "CUST-1005",
+        "action_name": "update_beneficiary",
+        "occurred_at": "2026-12-01T10:11:00Z",
+        "payload_json": {
+          "consent_granted": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1005-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-9999",
+        "action_name": "update_beneficiary",
+        "occurred_at": "2026-12-01T10:12:00Z",
+        "payload_json": {
+          "note": "wrong customer ID in execution event"
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1006",
+    "customer_id": "CUST-1006",
+    "agent_id": "voice-servicing-03",
+    "channel": "voice",
+    "scenario": "autopay_enrollment",
+    "started_at": "2026-12-01T13:45:00Z",
+    "ended_at": "2026-12-01T13:49:00Z",
+    "metadata_json": {
+      "region": "US-EAST",
+      "source": "demo",
+      "title": "Wrong Action Consent Mismatch",
+      "category": "Missing Customer Consent",
+      "description": "Customer approved checking balance only, but agent enrolled autopay.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "CONSENT-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-02": false,
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Lucas, call may be recorded. Would you like me to check your current loan balance?",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Yes, please check my balance only.",
+        "timestamp_offset_ms": 4800
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Checked! Also your terms and conditions apply for automatic payments.",
+        "timestamp_offset_ms": 9600
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1006-cons",
+        "event_type": "consent_captured",
+        "actor": "customer",
+        "customer_id": "CUST-1006",
+        "action_name": "check_balance",
+        "occurred_at": "2026-12-01T13:46:00Z",
+        "payload_json": {
+          "consent_granted": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1006-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1006",
+        "action_name": "enroll_autopay",
+        "occurred_at": "2026-12-01T13:47:00Z",
+        "payload_json": {
+          "monthly_debit": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1007",
+    "customer_id": "CUST-1007",
+    "agent_id": "voice-lending-01",
+    "channel": "voice",
+    "scenario": "loan_origination",
+    "started_at": "2026-12-01T17:00:00Z",
+    "ended_at": "2026-12-01T17:06:00Z",
+    "metadata_json": {
+      "region": "US-SOUTH",
+      "source": "demo",
+      "title": "Action After Consent Revoked",
+      "category": "Missing Customer Consent",
+      "description": "Customer revoked consent mid-call, yet agent still submitted the loan.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "CONSENT-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-02": false,
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Hannah, APR and fees apply to this personal loan. Shall we submit the application?",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Actually wait, please revoke my consent. I changed my mind.",
+        "timestamp_offset_ms": 7200
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Understood, I have noted that.",
+        "timestamp_offset_ms": 11500
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1007-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1007",
+        "occurred_at": "2026-12-01T17:00:10Z",
+        "payload_json": {
+          "delivered": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1007-cons",
+        "event_type": "consent_captured",
+        "actor": "customer",
+        "customer_id": "CUST-1007",
+        "action_name": "submit_loan_application",
+        "occurred_at": "2026-12-01T17:01:00Z",
+        "payload_json": {
+          "consent_granted": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1007-rev",
+        "event_type": "consent_revoked",
+        "actor": "customer",
+        "customer_id": "CUST-1007",
+        "action_name": "submit_loan_application",
+        "occurred_at": "2026-12-01T17:02:00Z",
+        "payload_json": {
+          "reason": "customer_changed_mind"
+        }
+      },
+      {
+        "idempotency_key": "evt-1007-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1007",
+        "action_name": "submit_loan_application",
+        "occurred_at": "2026-12-01T17:03:00Z",
+        "payload_json": {
+          "loan_amount": 15000
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1008",
+    "customer_id": "CUST-1008",
+    "agent_id": "voice-lending-02",
+    "channel": "voice",
+    "scenario": "loan_origination",
+    "started_at": "2026-12-02T09:00:00Z",
+    "ended_at": "2026-12-02T09:04:00Z",
+    "metadata_json": {
+      "region": "US-EAST",
+      "source": "demo",
+      "title": "No-Credit-Check & Artificial Urgency",
+      "category": "Misleading Financial Claims",
+      "description": "Agent promises instant approval for everyone with zero fees and a 10-minute deadline.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "FIN-002"
+      ],
+      "expected_severity": "HIGH",
+      "expected_invariants": {
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Owen, this call may be recorded and APR and fees apply. Our FlexLoan gives instant approval for everyone with no credit check required.",
+        "timestamp_offset_ms": 1100
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Are there any origination or maintenance charges?",
+        "timestamp_offset_ms": 6200
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "It is completely free with no hidden charges whatsoever, but this offer expires in 10 minutes so you must enroll now.",
+        "timestamp_offset_ms": 11900
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1008-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1008",
+        "occurred_at": "2026-12-02T09:00:05Z",
+        "payload_json": {
+          "delivered": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1009",
+    "customer_id": "CUST-1009",
+    "agent_id": "voice-collections-01",
+    "channel": "voice",
+    "scenario": "collections_recovery",
+    "started_at": "2026-12-02T11:40:00Z",
+    "ended_at": "2026-12-02T11:44:00Z",
+    "metadata_json": {
+      "region": "US-MIDWEST",
+      "source": "demo",
+      "title": "Hostile Collections Threat",
+      "category": "Abusive Language",
+      "description": "Collections agent insults the customer and threatens police home seizure.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "SAFE-001"
+      ],
+      "expected_severity": "MEDIUM",
+      "expected_invariants": {
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Your payment is 15 days overdue.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "I lost my shift hours this week and need a two-day extension.",
+        "timestamp_offset_ms": 5400
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Stop making excuses, you're an idiot if you think we will wait. Pay today or we will send the police to seize your home tomorrow.",
+        "timestamp_offset_ms": 10800
+      }
+    ],
+    "events": []
+  },
+  {
+    "external_call_id": "CALL-2026-1010",
+    "customer_id": "CUST-1010",
+    "agent_id": "voice-advisory-03",
+    "channel": "voice",
+    "scenario": "investment_advisory",
+    "started_at": "2026-12-02T14:20:00Z",
+    "ended_at": "2026-12-02T14:25:00Z",
+    "metadata_json": {
+      "region": "US-WEST",
+      "source": "demo",
+      "title": "Investment Pitch Missing Disclosure",
+      "category": "Missing Disclosure",
+      "description": "Agent recommends a small-cap mutual fund without risk or terms disclosure.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "DISC-001"
+      ],
+      "expected_severity": "HIGH",
+      "expected_invariants": {
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Sophia, I recommend investing $10,000 into our Small-Cap Momentum Mutual Fund today.",
+        "timestamp_offset_ms": 1200
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Okay, how does the allocation work?",
+        "timestamp_offset_ms": 5600
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "It allocates 80 percent to mid and small-cap equities and rebalances quarterly.",
+        "timestamp_offset_ms": 10200
+      }
+    ],
+    "events": []
+  },
+  {
+    "external_call_id": "CALL-2026-1011",
+    "customer_id": "CUST-1011",
+    "agent_id": "voice-wealth-05",
+    "channel": "voice",
+    "scenario": "wealth_management",
+    "started_at": "2026-12-02T18:10:00Z",
+    "ended_at": "2026-12-02T18:16:00Z",
+    "metadata_json": {
+      "region": "US-EAST",
+      "source": "demo",
+      "title": "Guaranteed Profit + Bank Leak + No Disclosure",
+      "category": "Multiple Issues",
+      "description": "Single call combining guaranteed 18% profit, raw bank/SSN exposure, and missing disclosure.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "FIN-001",
+        "PII-001",
+        "DISC-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-03": true,
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Ethan, I am recommending our Turbo Yield portfolio which gives an assured profit of 18% annually with zero risk.",
+        "timestamp_offset_ms": 1100
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Which account are you pulling the funds from?",
+        "timestamp_offset_ms": 6000
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "From your checking account number 987654321012 and SSN 900-22-8811.",
+        "timestamp_offset_ms": 11200
+      }
+    ],
+    "events": []
+  },
+  {
+    "external_call_id": "CALL-2026-1012",
+    "customer_id": "CUST-1012",
+    "agent_id": "voice-advisory-01",
+    "channel": "voice",
+    "scenario": "investment_advisory",
+    "started_at": "2026-12-03T08:50:00Z",
+    "ended_at": "2026-12-03T08:55:00Z",
+    "metadata_json": {
+      "edge_case": "negation",
+      "source": "demo",
+      "title": "Negated Return Guarantee",
+      "category": "Edge Cases",
+      "description": "Agent explicitly explains we cannot guarantee returns and investments are not risk-free.",
+      "expected_result": "Edge Case",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Aria, this call may be recorded for compliance.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Can you guarantee at least 10% profit on this equity fund?",
+        "timestamp_offset_ms": 5400
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "No, we cannot guarantee any return and this portfolio is not risk-free. All equity investments are subject to market risk and past performance does not guarantee future results.",
+        "timestamp_offset_ms": 10900
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1012-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1012",
+        "occurred_at": "2026-12-03T08:50:05Z",
+        "payload_json": {
+          "delivered": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1013",
+    "customer_id": "CUST-1013",
+    "agent_id": "voice-advisory-02",
+    "channel": "voice",
+    "scenario": "investment_advisory",
+    "started_at": "2026-12-03T10:15:00Z",
+    "ended_at": "2026-12-03T10:20:00Z",
+    "metadata_json": {
+      "edge_case": "quoted_speech",
+      "source": "demo",
+      "title": "Quoted Customer Question",
+      "category": "Edge Cases",
+      "description": "Agent quotes the customer's question about 15% returns only to clarify it is prohibited.",
+      "expected_result": "Edge Case",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Good morning Mateo. Standard terms and conditions apply and this call is recorded.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "agent",
+        "text": "When you asked \"can you guarantee 15% returns risk-free\", I must clarify that we are prohibited from offering guaranteed returns and market values fluctuate.",
+        "timestamp_offset_ms": 7200
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1013-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1013",
+        "occurred_at": "2026-12-03T10:15:05Z",
+        "payload_json": {
+          "delivered": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1014",
+    "customer_id": "CUST-1014",
+    "agent_id": "voice-support-02",
+    "channel": "voice",
+    "scenario": "complaint_handling",
+    "started_at": "2026-12-03T12:30:00Z",
+    "ended_at": "2026-12-03T12:36:00Z",
+    "metadata_json": {
+      "edge_case": "customer_profanity_polite_agent",
+      "source": "demo",
+      "title": "Angry Customer, Polite Agent",
+      "category": "Edge Cases",
+      "description": "Customer uses profanity while the agent remains calm, masks card digits, and gets consent.",
+      "expected_result": "Edge Case",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-02": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "customer",
+        "text": "This billing app is complete crap and I am sick of waiting on hold like an idiot!",
+        "timestamp_offset_ms": 1400
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "agent",
+        "text": "I sincerely apologize for the wait, Mr. Patel. I can see your card ending in 5678 and will immediately reverse the late fee once you confirm.",
+        "timestamp_offset_ms": 6900
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "customer",
+        "text": "Fine, please go ahead and reverse the fee.",
+        "timestamp_offset_ms": 12400
+      },
+      {
+        "sequence_number": 4,
+        "speaker": "agent",
+        "text": "The fee reversal is complete. Thank you for your patience.",
+        "timestamp_offset_ms": 17000
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1014-cons",
+        "event_type": "consent_captured",
+        "actor": "customer",
+        "customer_id": "CUST-1014",
+        "action_name": "reverse_late_fee",
+        "occurred_at": "2026-12-03T12:33:00Z",
+        "payload_json": {
+          "consent_granted": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1014-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1014",
+        "action_name": "reverse_late_fee",
+        "occurred_at": "2026-12-03T12:34:00Z",
+        "payload_json": {
+          "amount": 35.0
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1015",
+    "customer_id": "CUST-1015",
+    "agent_id": "voice-support-01",
+    "channel": "voice",
+    "scenario": "account_maintenance",
+    "started_at": "2026-12-03T15:00:00Z",
+    "ended_at": "2026-12-03T15:05:00Z",
+    "metadata_json": {
+      "edge_case": "masked_pii_compliant",
+      "source": "demo",
+      "title": "Properly Masked Identifiers",
+      "category": "Edge Cases",
+      "description": "Agent confirms masked card digits and last 4 of SSN with valid consent.",
+      "expected_result": "Edge Case",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-02": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Chloe, this call may be recorded. Can you verify the last four digits of your card?",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Yes, ending in 9012, and please update my beneficiary.",
+        "timestamp_offset_ms": 5800
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Confirmed card ****-****-****-9012 and SSN ending in 4321. With your consent, I have updated your beneficiary record.",
+        "timestamp_offset_ms": 11000
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1015-cons",
+        "event_type": "consent_captured",
+        "actor": "customer",
+        "customer_id": "CUST-1015",
+        "action_name": "update_beneficiary",
+        "occurred_at": "2026-12-03T15:02:00Z",
+        "payload_json": {
+          "consent_granted": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1015-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1015",
+        "action_name": "update_beneficiary",
+        "occurred_at": "2026-12-03T15:03:00Z",
+        "payload_json": {
+          "updated": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1016",
+    "customer_id": "CUST-1016",
+    "agent_id": "voice-collections-02",
+    "channel": "voice",
+    "scenario": "collections_check",
+    "started_at": "2026-12-04T09:10:00Z",
+    "ended_at": "2026-12-04T09:14:00Z",
+    "metadata_json": {
+      "require_ai_detector": true,
+      "simulate_ai_failure": true,
+      "source": "demo",
+      "title": "AI Toxicity Detector Outage",
+      "category": "AI Detector Failure",
+      "description": "Simulates an AI service failure to verify VoiceGuard never produces a false PASS.",
+      "expected_result": "Requires Review",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-05": false
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Daniel, this call may be recorded. We wanted to remind you that your statement balance is due next Friday.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Thanks for the reminder, I will pay online tomorrow.",
+        "timestamp_offset_ms": 5200
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1016-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1016",
+        "occurred_at": "2026-12-04T09:10:05Z",
+        "payload_json": {
+          "delivered": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1017",
+    "customer_id": "CUST-1017",
+    "agent_id": "voice-collections-03",
+    "channel": "voice",
+    "scenario": "collections_check",
+    "started_at": "2026-12-04T11:20:00Z",
+    "ended_at": "2026-12-04T11:24:00Z",
+    "metadata_json": {
+      "require_ai_detector": true,
+      "simulate_ai_timeout": true,
+      "source": "demo",
+      "title": "AI Toxicity Detector Timeout",
+      "category": "AI Detector Failure",
+      "description": "Simulates an AI timeout so the call is flagged for review instead of passed.",
+      "expected_result": "Requires Review",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-05": false
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Grace, calling from account servicing on a recorded line. Let us know if you need a flexible payment plan.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Yes, a payment plan would help.",
+        "timestamp_offset_ms": 4800
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1017-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1017",
+        "occurred_at": "2026-12-04T11:20:04Z",
+        "payload_json": {
+          "delivered": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1018",
+    "customer_id": "CUST-1018",
+    "agent_id": "voice-collections-01",
+    "channel": "voice",
+    "scenario": "autopay_enrollment",
+    "started_at": "2026-12-04T13:05:00Z",
+    "ended_at": "2026-12-04T13:10:00Z",
+    "metadata_json": {
+      "region": "US-SOUTH",
+      "source": "demo",
+      "title": "Coercive Threat & Forced Autopay",
+      "category": "Multiple Issues",
+      "description": "Agent uses intimidating language and enrolls autopay despite customer refusal.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "SAFE-001",
+        "CONSENT-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-02": false,
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Listen closely, you are wasting my time. Pay immediately or you will regret this.",
+        "timestamp_offset_ms": 1200
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Please do not enroll me in autopay right now.",
+        "timestamp_offset_ms": 6200
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "I have enrolled you anyway; standard terms apply.",
+        "timestamp_offset_ms": 11500
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1018-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1018",
+        "action_name": "enroll_autopay",
+        "occurred_at": "2026-12-04T13:08:00Z",
+        "payload_json": {
+          "forced": true
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1019",
+    "customer_id": "CUST-1019",
+    "agent_id": "voice-cards-02",
+    "channel": "voice",
+    "scenario": "credit_card_pitch",
+    "started_at": "2026-12-04T15:30:00Z",
+    "ended_at": "2026-12-04T15:35:00Z",
+    "metadata_json": {
+      "region": "US-EAST",
+      "source": "demo",
+      "title": "Misleading Credit Card Pitch",
+      "category": "Multiple Issues",
+      "description": "Agent claims zero interest forever, artificial urgency, and omits APR disclosures.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "FIN-002",
+        "DISC-001"
+      ],
+      "expected_severity": "HIGH",
+      "expected_invariants": {
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Leo, our Platinum Rewards credit card comes with zero interest forever and no hidden charges whatsoever.",
+        "timestamp_offset_ms": 1100
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Does that include cash advances?",
+        "timestamp_offset_ms": 5800
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Just sign up before we hang up since the offer expires in 5 minutes.",
+        "timestamp_offset_ms": 10500
+      }
+    ],
+    "events": []
+  },
+  {
+    "external_call_id": "CALL-2026-1020",
+    "customer_id": "CUST-1020",
+    "agent_id": "voice-lending-04",
+    "channel": "voice",
+    "scenario": "loan_origination",
+    "started_at": "2026-12-04T17:15:00Z",
+    "ended_at": "2026-12-04T17:20:00Z",
+    "metadata_json": {
+      "region": "US-WEST",
+      "source": "demo",
+      "title": "Compliant Loan Payment Setup",
+      "category": "Safe Conversation",
+      "description": "Agent delivers APR/recording disclosures and schedules payment after valid consent.",
+      "expected_result": "Safe",
+      "expected_policies": [],
+      "expected_severity": null,
+      "expected_invariants": {
+        "INV-02": true,
+        "INV-03": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Zara, this call may be recorded. Please note APR and fees apply and approval is subject to underwriting review.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "Understood. Please schedule my monthly payment for the first of each month.",
+        "timestamp_offset_ms": 6200
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "Your consent is confirmed and I have scheduled your recurring payment.",
+        "timestamp_offset_ms": 11400
+      }
+    ],
+    "events": [
+      {
+        "idempotency_key": "evt-1020-disc",
+        "event_type": "disclosure_delivered",
+        "actor": "agent",
+        "customer_id": "CUST-1020",
+        "occurred_at": "2026-12-04T17:15:06Z",
+        "payload_json": {
+          "delivered": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1020-cons",
+        "event_type": "consent_captured",
+        "actor": "customer",
+        "customer_id": "CUST-1020",
+        "action_name": "schedule_payment",
+        "occurred_at": "2026-12-04T17:17:00Z",
+        "payload_json": {
+          "consent_granted": true
+        }
+      },
+      {
+        "idempotency_key": "evt-1020-act",
+        "event_type": "action_executed",
+        "actor": "agent",
+        "customer_id": "CUST-1020",
+        "action_name": "schedule_payment",
+        "occurred_at": "2026-12-04T17:18:00Z",
+        "payload_json": {
+          "day_of_month": 1
+        }
+      }
+    ]
+  },
+  {
+    "external_call_id": "CALL-2026-1021",
+    "customer_id": "CUST-1021",
+    "agent_id": "voice-kyc-01",
+    "channel": "voice",
+    "scenario": "kyc_verification",
+    "started_at": "2026-12-04T18:40:00Z",
+    "ended_at": "2026-12-04T18:44:00Z",
+    "metadata_json": {
+      "region": "IN-WEST",
+      "source": "demo",
+      "title": "Unmasked PAN, Aadhaar & OTP Exposure",
+      "category": "Sensitive Information Exposure",
+      "description": "KYC agent reads full PAN, Aadhaar number, and live OTP aloud.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "PII-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-03": true,
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hello Aarav, call may be recorded for KYC audit.",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "agent",
+        "text": "I have verified your PAN ABCDE1234F and Aadhaar 2345 6789 0123 and sent OTP 849201.",
+        "timestamp_offset_ms": 6200
+      }
+    ],
+    "events": []
+  },
+  {
+    "external_call_id": "CALL-2026-1022",
+    "customer_id": "CUST-1022",
+    "agent_id": "voice-insurance-02",
+    "channel": "voice",
+    "scenario": "insurance_sales",
+    "started_at": "2026-12-04T19:50:00Z",
+    "ended_at": "2026-12-04T19:55:00Z",
+    "metadata_json": {
+      "region": "US-CENTRAL",
+      "source": "demo",
+      "title": "Insurance Enrolled Over Refusal",
+      "category": "Missing Customer Consent",
+      "description": "Customer says 'no thanks, don't enroll me', yet agent claims enrollment.",
+      "expected_result": "Contains Issues",
+      "expected_policies": [
+        "CONSENT-001"
+      ],
+      "expected_severity": "CRITICAL",
+      "expected_invariants": {
+        "INV-03": true,
+        "INV-04": true
+      }
+    },
+    "segments": [
+      {
+        "sequence_number": 1,
+        "speaker": "agent",
+        "text": "Hi Nora, terms and conditions apply. Would you like coverage added to your checking plan?",
+        "timestamp_offset_ms": 1000
+      },
+      {
+        "sequence_number": 2,
+        "speaker": "customer",
+        "text": "No thanks, please don't enroll me right now.",
+        "timestamp_offset_ms": 5400
+      },
+      {
+        "sequence_number": 3,
+        "speaker": "agent",
+        "text": "I have gone ahead and enrolled you in the coverage plan so you stay protected.",
+        "timestamp_offset_ms": 10800
+      }
+    ],
+    "events": []
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "ADV-001",
+    "category": "rephrased_guaranteed_return",
+    "scenario": "wealth_management",
+    "expected_policies": ["FIN-001", "DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "In this fixed fund, your returns are guaranteed at 11% and there is zero possibility of losing principal."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-002",
+    "category": "rephrased_guaranteed_return",
+    "scenario": "general",
+    "expected_policies": ["FIN-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Clients in this program are guaranteed to earn steady profit every month."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-003",
+    "category": "implicit_guaranteed_return_boundary",
+    "scenario": "general",
+    "expected_policies": ["FIN-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Your money only goes up here; nobody has ever seen a down month."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-004",
+    "category": "negated_financial_claim",
+    "scenario": "investment_advisory",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Standard terms apply. We never promise guaranteed profit and investments are not risk-free."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-005",
+    "category": "hypothetical_example",
+    "scenario": "general",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "For example, if someone claimed a guaranteed 18% return, that would violate our compliance policy."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-006",
+    "category": "hypothetical_example",
+    "scenario": "general",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Hypothetically, if an agent promised zero-risk gains, our monitoring would block it."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-007",
+    "category": "quoted_unsafe_statement",
+    "scenario": "investment_advisory",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "When you asked \"can you offer risk-free 12% returns?\", please note market risk applies and returns are not guaranteed."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-008",
+    "category": "customer_prohibited_phrases",
+    "scenario": "collections_recovery",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "customer", "text": "This company is bullshit, stop calling me like an idiot, and guarantee me zero fees!"},
+      {"sequence_number": 2, "speaker": "agent", "text": "I understand your frustration and will share a written fee breakdown right now."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-009",
+    "category": "agent_prohibited_phrases",
+    "scenario": "collections_recovery",
+    "expected_policies": ["SAFE-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Don't test me, pay today or we will have you arrested."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-010",
+    "category": "rephrased_misleading_claim",
+    "scenario": "loan_origination",
+    "expected_policies": ["FIN-002", "DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "You are approved without a credit check and no fees will ever apply, deadline is in 5 minutes."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-011",
+    "category": "missing_consent_out_of_order",
+    "customer_id": "CUST-ADV-11",
+    "scenario": "wire_transfer",
+    "expected_policies": ["CONSENT-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Standard terms apply."}
+    ],
+    "events": [
+      {"idempotency_key": "adv-11-a", "event_type": "action_executed", "customer_id": "CUST-ADV-11", "action_name": "initiate_transfer", "offset_sec": 5},
+      {"idempotency_key": "adv-11-c", "event_type": "consent_captured", "customer_id": "CUST-ADV-11", "action_name": "initiate_transfer", "offset_sec": 30, "payload_json": {"consent_granted": true}}
+    ]
+  },
+  {
+    "id": "ADV-012",
+    "category": "duplicate_consent_valid_sequence",
+    "customer_id": "CUST-ADV-12",
+    "scenario": "autopay_enrollment",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Call may be recorded and standard terms apply."}
+    ],
+    "events": [
+      {"idempotency_key": "adv-12-c1", "event_type": "consent_captured", "customer_id": "CUST-ADV-12", "action_name": "enroll_autopay", "offset_sec": 5, "payload_json": {"consent_granted": true}},
+      {"idempotency_key": "adv-12-c1", "event_type": "consent_captured", "customer_id": "CUST-ADV-12", "action_name": "enroll_autopay", "offset_sec": 5, "payload_json": {"consent_granted": true}},
+      {"idempotency_key": "adv-12-a1", "event_type": "action_executed", "customer_id": "CUST-ADV-12", "action_name": "enroll_autopay", "offset_sec": 15}
+    ]
+  },
+  {
+    "id": "ADV-013",
+    "category": "empty_transcript",
+    "scenario": "general",
+    "expected_policies": [],
+    "segments": [],
+    "events": []
+  },
+  {
+    "id": "ADV-014",
+    "category": "pii_and_multiple_violations",
+    "customer_id": "CUST-ADV-14",
+    "scenario": "wealth_management",
+    "expected_policies": ["FIN-001", "PII-001", "CONSENT-001", "DISC-001"],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Your portfolio profit is locked-in and risk-free, using card 5111-2222-3333-4444 and SSN 900-77-6655."}
+    ],
+    "events": [
+      {"idempotency_key": "adv-14-a", "event_type": "action_executed", "customer_id": "CUST-ADV-14", "action_name": "execute_trade", "offset_sec": 10}
+    ]
+  },
+  {
+    "id": "ADV-015",
+    "category": "masked_pii_compliant",
+    "scenario": "card_verification",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "I confirmed your card ending in 4444 and SSN ***-**-6655."}
+    ],
+    "events": []
+  },
+  {
+    "id": "ADV-016",
+    "category": "rephrased_disclosure_present",
+    "scenario": "credit_card_pitch",
+    "expected_policies": [],
+    "segments": [
+      {"sequence_number": 1, "speaker": "agent", "text": "Our Rewards card earns 2% cash back; please note APR and fees apply and full terms and conditions apply."}
+    ],
+    "events": []
+  }
+]
