@@ -31,7 +31,7 @@ COPY data ./data
 COPY benchmarks ./benchmarks
 COPY --from=frontend-builder /frontend/dist ./static
 
-RUN pip install --upgrade pip==25.0.1 && \
+RUN pip install --upgrade pip==25.0.1 setuptools==75.8.0 wheel==0.45.1 && \
     pip install --no-deps -r requirements.lock && \
     pip install --no-deps --no-build-isolation .
 
